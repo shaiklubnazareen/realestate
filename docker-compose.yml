@@ -1,0 +1,17 @@
+services:
+  api:
+    build: ./backend
+    container_name: homevoice-api
+    restart: unless-stopped
+    environment:
+      - PORT=4000
+    expose:
+      - "4000"
+  web:
+    build: ./frontend
+    container_name: homevoice-web
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
